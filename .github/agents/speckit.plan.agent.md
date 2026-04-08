@@ -61,6 +61,11 @@ You **MUST** consider the user input before proceeding (if not empty).
 3. **Execute plan workflow**: Follow the structure in IMPL_PLAN template to:
    - Fill Technical Context (mark unknowns as "NEEDS CLARIFICATION")
    - Fill Constitution Check section from constitution
+   - Verify the plan records current user value, smallest viable scope, chosen
+     state-management approach, dependency justification, UI states, and
+     localStorage safeguards
+   - Use Complexity Tracking to justify any abstraction, dependency, or state
+     solution that exceeds the repository's default simple approach
    - Evaluate gates (ERROR if violations unjustified)
    - Phase 0: Generate research.md (resolve all NEEDS CLARIFICATION)
    - Phase 1: Generate data-model.md, contracts/, quickstart.md
@@ -103,9 +108,9 @@ You **MUST** consider the user input before proceeding (if not empty).
 ### Phase 0: Outline & Research
 
 1. **Extract unknowns from Technical Context** above:
-   - For each NEEDS CLARIFICATION → research task
-   - For each dependency → best practices task
-   - For each integration → patterns task
+  - For each NEEDS CLARIFICATION → research task
+  - For each dependency or state-management choice → necessity and best-practices task
+  - For each integration → patterns task
 
 2. **Generate and dispatch research agents**:
 
@@ -145,9 +150,10 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Add only new technology from current plan
    - Preserve manual additions between markers
 
-**Output**: data-model.md, /contracts/*, quickstart.md, agent-specific file
+**Output**: data-model.md, /contracts/*, quickstart.md with manual verification steps, agent-specific file
 
 ## Key rules
 
 - Use absolute paths
 - ERROR on gate failures or unresolved clarifications
+- Do not plan backend, sync, or multi-user scope unless the constitution and feature spec explicitly allow it

@@ -104,6 +104,14 @@ You **MUST** consider the user input before proceeding (if not empty).
    - **Measurability**: Can requirements be objectively verified?
    - **Coverage**: Are all scenarios/edge cases addressed?
 
+    **Constitution Gate Coverage**:
+    - If `.specify/memory/constitution.md` exists, the checklist MUST include
+       explicit requirement-quality checks for: current user value, exclusion of
+       speculative scope, abstraction and dependency justification, interaction
+       state coverage, localStorage safety, and manual verification requirements.
+    - These items MUST still test the quality of the written requirements, not
+       the implementation behavior.
+
    **Category Structure** - Group items by requirement quality dimensions:
    - **Requirement Completeness** (Are all necessary requirements documented?)
    - **Requirement Clarity** (Are requirements specific and unambiguous?)

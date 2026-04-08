@@ -95,9 +95,11 @@ Given that feature description, do this:
 
     1. Parse user description from Input
        If empty: ERROR "No feature description provided"
-    2. Extract key concepts from description
-       Identify: actors, actions, data, constraints
-    3. For unclear aspects:
+    2. Reject speculative scope with no clear current user value
+       If the request has no concrete user benefit or business value: ERROR "Feature lacks current business value"
+    3. Extract key concepts from description
+       Identify: actors, actions, data, constraints, business value, UI states, client storage impact
+    4. For unclear aspects:
        - Make informed guesses based on context and industry standards
        - Only mark with [NEEDS CLARIFICATION: specific question] if:
          - The choice significantly impacts feature scope or user experience
@@ -105,17 +107,19 @@ Given that feature description, do this:
          - No reasonable default exists
        - **LIMIT: Maximum 3 [NEEDS CLARIFICATION] markers total**
        - Prioritize clarifications by impact: scope > security/privacy > user experience > technical details
-    4. Fill User Scenarios & Testing section
+    5. Fill User Scenarios & Testing section
        If no clear user flow: ERROR "Cannot determine user scenarios"
-    5. Generate Functional Requirements
+       If UI changes are involved, include empty, loading, success, and error-recovery behavior where relevant
+    6. Generate Functional Requirements
        Each requirement must be testable
+       Include localStorage behavior and dependency or abstraction justification when relevant
        Use reasonable defaults for unspecified details (document assumptions in Assumptions section)
-    6. Define Success Criteria
+    7. Define Success Criteria
        Create measurable, technology-agnostic outcomes
        Include both quantitative metrics (time, performance, volume) and qualitative measures (user satisfaction, task completion)
        Each criterion must be verifiable without implementation details
-    7. Identify Key Entities (if data involved)
-    8. Return: SUCCESS (spec ready for planning)
+    8. Identify Key Entities (if data involved)
+    9. Return: SUCCESS (spec ready for planning)
 
 5. Write the specification to SPEC_FILE using the template structure, replacing placeholders with concrete details derived from the feature description (arguments) while preserving section order and headings.
 
@@ -133,8 +137,9 @@ Given that feature description, do this:
       ## Content Quality
       
       - [ ] No implementation details (languages, frameworks, APIs)
-      - [ ] Focused on user value and business needs
+      - [ ] Focused on current single-user value and business needs
       - [ ] Written for non-technical stakeholders
+      - [ ] No speculative future scope without present justification
       - [ ] All mandatory sections completed
       
       ## Requirement Completeness
@@ -144,6 +149,9 @@ Given that feature description, do this:
       - [ ] Success criteria are measurable
       - [ ] Success criteria are technology-agnostic (no implementation details)
       - [ ] All acceptance scenarios are defined
+      - [ ] UI empty, loading, and error-recovery states are defined or explicitly ruled out where relevant
+      - [ ] localStorage behavior, validation, and fallback are defined where client persistence changes
+      - [ ] New dependencies or abstractions are justified against simpler alternatives
       - [ ] Edge cases are identified
       - [ ] Scope is clearly bounded
       - [ ] Dependencies and assumptions identified
@@ -152,6 +160,7 @@ Given that feature description, do this:
       
       - [ ] All functional requirements have clear acceptance criteria
       - [ ] User scenarios cover primary flows
+      - [ ] Independent tests and manual validation paths are described
       - [ ] Feature meets measurable outcomes defined in Success Criteria
       - [ ] No implementation details leak into specification
       
@@ -249,6 +258,8 @@ Given that feature description, do this:
 - Focus on **WHAT** users need and **WHY**.
 - Avoid HOW to implement (no tech stack, APIs, code structure).
 - Written for business stakeholders, not developers.
+- Reject work that has no clear current business value.
+- Default to the smallest viable scope for this single-user local web app.
 - DO NOT create any checklists that are embedded in the spec. That will be a separate command.
 
 ### Section Requirements

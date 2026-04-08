@@ -12,6 +12,16 @@ description: "Task list template for feature implementation"
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
+**Constitution Note**:
+- Do not create speculative tasks for future-only capabilities, scaffolding, or
+  extension points.
+- Every implementation task MUST map to a user story, acceptance scenario, or
+  constitution evidence item already present in spec.md or plan.md.
+- Add explicit tasks for empty, loading, error-recovery, localStorage safety,
+  and manual verification whenever those concerns are relevant.
+- Any new dependency, shared state solution, or new abstraction MUST appear as
+  justified work in the plan before it becomes an implementation task.
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
@@ -20,10 +30,10 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Default frontend layout**: `src/app/`, `src/components/`, `src/features/`, `src/lib/`, `src/state/`, `src/storage/`, `tests/`
+- **Feature colocation**: Prefer `src/features/<feature>/` when the code serves one feature only
+- **Manual verification**: Keep repeatable walkthroughs in `tests/manual/` or reference `specs/[###-feature-name]/quickstart.md`
+- Paths shown below assume the repository's frontend-only structure - justify any deviation in plan.md
 
 <!-- 
   ============================================================================
@@ -48,9 +58,9 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create frontend project structure per implementation plan
+- [ ] T002 Initialize the minimal toolchain and document dependency necessity in package.json and docs/dependency-notes.md
+- [ ] T003 [P] Configure linting, formatting, and local verification scripts
 
 ---
 
@@ -62,12 +72,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Establish the application shell and route or view structure in src/app/
+- [ ] T005 [P] Implement safe localStorage helpers with validation and fallback behavior in src/storage/[feature]_storage.ts
+- [ ] T006 [P] Define the simplest viable shared state ownership in src/state/ or the relevant feature module
+- [ ] T007 Create shared empty, loading, and error state UI primitives in src/components/states/
+- [ ] T008 Document manual verification flow for the core journey in tests/manual/[feature].md
+- [ ] T009 Setup environment and browser capability guards only if the feature requires them
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -83,17 +93,17 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Unit test for feature logic or storage parsing in tests/unit/[name].test.ts
+- [ ] T011 [P] [US1] Integration test for the primary user journey in tests/integration/[name].test.ts
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Create feature types and selectors in src/features/[feature]/types.ts
+- [ ] T013 [P] [US1] Build empty, loading, success, and error UI states in src/features/[feature]/components/[feature]_states.tsx
+- [ ] T014 [US1] Implement feature state and actions in src/features/[feature]/state.ts
+- [ ] T015 [US1] Implement the primary user flow in src/features/[feature]/[feature].tsx
+- [ ] T016 [US1] Add localStorage validation and recovery in src/storage/[feature]_storage.ts
+- [ ] T017 [US1] Record manual verification steps in tests/manual/[feature].md
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -107,15 +117,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Unit test for the new feature logic in tests/unit/[name].test.ts
+- [ ] T019 [P] [US2] Integration test for the user journey in tests/integration/[name].test.ts
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] Create feature-specific types or utilities in src/features/[feature]/types.ts
+- [ ] T021 [US2] Implement feature state transitions in src/features/[feature]/state.ts
+- [ ] T022 [US2] Implement the UI flow in src/features/[feature]/[feature].tsx
+- [ ] T023 [US2] Add persistence, UI-state, and verification updates for integration with User Story 1 if needed
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -129,14 +139,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Unit test for the added logic in tests/unit/[name].test.ts
+- [ ] T025 [P] [US3] Integration test for the user journey in tests/integration/[name].test.ts
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Create feature-specific types or helpers in src/features/[feature]/types.ts
+- [ ] T027 [US3] Implement supporting state and persistence logic in src/features/[feature]/state.ts
+- [ ] T028 [US3] Implement the UI feature flow in src/features/[feature]/[feature].tsx
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -150,12 +160,12 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
+- [ ] TXXX [P] Documentation updates in docs/ or specs/[###-feature-name]/
+- [ ] TXXX Remove unused abstractions, dead code, and unjustified dependencies
+- [ ] TXXX Verify cross-story empty, loading, and error-recovery behavior
+- [ ] TXXX [P] Add extra unit tests if requested in tests/unit/
+- [ ] TXXX Review localStorage safety, migration, and recovery behavior
+- [ ] TXXX Run manual verification from tests/manual/ or quickstart.md
 
 ---
 
@@ -245,7 +255,9 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
+- Every important logic change should include at least one manual verification task
+- Persistence changes should include explicit validation and recovery tasks
 - Verify tests fail before implementing
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
-- Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
+- Avoid: vague tasks, same file conflicts, speculative future work, or cross-story dependencies that break independence

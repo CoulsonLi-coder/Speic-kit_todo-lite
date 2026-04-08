@@ -69,6 +69,8 @@ You **MUST** consider the user input before proceeding (if not empty).
    - If contracts/ exists: Map interface contracts to user stories
    - If research.md exists: Extract decisions for setup tasks
    - Generate tasks organized by user story (see Task Generation Rules below)
+   - Ensure each relevant story includes UI-state work, localStorage safeguards,
+     dependency justification, and manual verification tasks
    - Generate dependency graph showing user story completion order
    - Create parallel execution examples per user story
    - Validate task completeness (each user story has all needed tasks, independently testable)
@@ -126,6 +128,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 Context for task generation: $ARGUMENTS
 
 The tasks.md should be immediately executable - each task must be specific enough that an LLM can complete it without additional context.
+Do not generate speculative tasks for possible future features with no current business value.
 
 ## Task Generation Rules
 
@@ -173,6 +176,8 @@ Every task MUST strictly follow this format:
      - Models needed for that story
      - Services needed for that story
      - Interfaces/UI needed for that story
+     - Empty, loading, success, and error-recovery states for that story's UI
+     - Manual verification steps for important logic or persistence changes
      - If tests requested: Tests specific to that story
    - Mark story dependencies (most stories should be independent)
 
@@ -186,9 +191,10 @@ Every task MUST strictly follow this format:
    - Relationships → service layer tasks in appropriate story phase
 
 4. **From Setup/Infrastructure**:
-   - Shared infrastructure → Setup phase (Phase 1)
-   - Foundational/blocking tasks → Foundational phase (Phase 2)
-   - Story-specific setup → within that story's phase
+  - Shared infrastructure → Setup phase (Phase 1)
+  - Foundational/blocking tasks → Foundational phase (Phase 2)
+  - Dependency justification or shared-state decisions → Setup or Foundational phase
+  - Story-specific setup → within that story's phase
 
 ### Phase Structure
 
@@ -198,3 +204,4 @@ Every task MUST strictly follow this format:
   - Within each story: Tests (if requested) → Models → Services → Endpoints → Integration
   - Each phase should be a complete, independently testable increment
 - **Final Phase**: Polish & Cross-Cutting Concerns
+  - Include dependency cleanup, UI-state review, localStorage safety review, and manual regression validation
